@@ -5,6 +5,8 @@ import jsweep.game.MineSweeperGameDifficulty;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public final class MineSweeperFrame {
 
@@ -25,7 +27,15 @@ public final class MineSweeperFrame {
         this.gamePanel = new MineSweeperGamePanel(this);
 
         this.jFrame.setTitle("Buscaminas");
-        this.jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        this.jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        this.jFrame.addWindowListener(new WindowAdapter() {
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                close();
+            }
+
+        });
 
         this.jFrame.getContentPane().setLayout(new BorderLayout());
         this.jFrame.setJMenuBar(this.menuBar);
