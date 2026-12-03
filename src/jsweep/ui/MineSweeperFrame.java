@@ -101,6 +101,7 @@ public final class MineSweeperFrame {
         gridHeight *= 40;
 
         gridHeight += this.statusBar.getHeight();
+        gridHeight += 75;
 
         this.jFrame.setSize(new Dimension(gridWidth, gridHeight));
     }
