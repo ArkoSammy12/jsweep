@@ -1,8 +1,8 @@
+# jsweep
+
 <p align="center">
   <img src="assets/screenshot.png" alt="jemu logo" width="200"/>
 </p>
-
-# jsweep
 
 Simple Minesweeper game written in Java using Java Swing
 
