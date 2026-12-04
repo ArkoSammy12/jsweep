@@ -86,7 +86,7 @@ final class MineSweeperStatusBar extends JPanel {
         this.faceButton.setText(SMILING_EMOJI);
         this.mineCounterPanel.setValue(this.mineSweeperFrame.getMineSweeper().getGameDifficulty().getMineCount());
         this.secondsCounterPanel.setValue(0);
-        this.timerStarted = false;
+        this.stopTimer();
     }
 
     void update() {
@@ -118,6 +118,7 @@ final class MineSweeperStatusBar extends JPanel {
     }
 
     void stopTimer() {
+        this.timerStarted = false;
         this.secondsCounterTimer.stop();
     }
 
