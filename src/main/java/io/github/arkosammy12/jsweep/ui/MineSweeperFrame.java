@@ -26,7 +26,7 @@ public final class MineSweeperFrame {
         this.statusBar = new MineSweeperStatusBar(this);
         this.gamePanel = new MineSweeperGamePanel(this);
 
-        this.jFrame.setTitle("Buscaminas");
+        this.jFrame.setTitle("jsweep");
         this.jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         this.jFrame.addWindowListener(new WindowAdapter() {
 

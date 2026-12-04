@@ -1,9 +1,9 @@
 package io.github.arkosammy12.jsweep.game;
 
 public enum PresetDifficulty implements MineSweeperGameDifficulty {
-    BEGINNER(9, 9, 10, "Principiante"),
-    INTERMEDIATE(16, 16, 40, "Intermedio"),
-    EXPERT(30, 16, 99, "Experto");
+    BEGINNER(9, 9, 10, "Beginner"),
+    INTERMEDIATE(16, 16, 40, "Intermediate"),
+    EXPERT(30, 16, 99, "Expert");
 
     private final int gridWidth;
     private final int gridHeight;

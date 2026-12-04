@@ -7,20 +7,20 @@ record MineSweeperCustomDifficulty(int gridWidth, int gridHeight, int mineCount)
     public MineSweeperCustomDifficulty {
 
         if (gridHeight < 1) {
-            throw new IllegalArgumentException("La cantidad de filas de la cuadricula no puede ser negativa!");
+            throw new IllegalArgumentException("The grid height cannot be zero or negative!");
         }
 
         if (gridWidth < 8) {
-            throw new IllegalArgumentException("La cantidad de columnas de la cuadricula no puede ser menor que 8!");
+            throw new IllegalArgumentException("The grid width cannot be less than 8!");
         }
 
         if (mineCount < 1) {
-            throw new IllegalArgumentException("La cantidad de minas no puede ser menor que 1!");
+            throw new IllegalArgumentException("La mine count cannot be zero or negative!");
         }
 
         int totalCells = gridHeight * gridWidth;
         if (totalCells - 1 - mineCount < 0) {
-            throw new IllegalArgumentException("La cantidad de minas '%d' no puede ser mayor que la cantidad total de celdas menos uno!".formatted(mineCount));
+            throw new IllegalArgumentException("The mine count '%d' cannot be greater than the total amount of cells minus one!".formatted(mineCount));
         }
 
     }

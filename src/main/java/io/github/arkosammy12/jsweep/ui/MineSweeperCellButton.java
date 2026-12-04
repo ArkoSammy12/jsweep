@@ -50,10 +50,10 @@ final class MineSweeperCellButton extends JButton {
 
     MineSweeperCellButton(MineSweeperGamePanel panel, int x, int y) {
         if (x < 0) {
-            throw new IllegalArgumentException("La posición x del botón de celda no puede ser negativo!");
+            throw new IllegalArgumentException("The x coordinate of the cell button cannot be negative!");
         }
         if (y < 0) {
-            throw new IllegalArgumentException("La posición y del botón de celda no puede ser negativo!");
+            throw new IllegalArgumentException("The y coordinate of the cell button cannot be negative!");
         } 
         this.x = x;
         this.y = y;

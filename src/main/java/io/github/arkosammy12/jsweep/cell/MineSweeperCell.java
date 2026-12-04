@@ -11,10 +11,10 @@ public abstract sealed class MineSweeperCell permits MineCell, NumberCell {
 
     public MineSweeperCell(MineSweeperBoard board, int x, int y) {
         if (x < 0) {
-            throw new IllegalArgumentException("La coordenada x '%d' de la celda no puede ser negativa!".formatted(x));
+            throw new IllegalArgumentException("The x coordinate '%d' of the cell cannot be negative!".formatted(x));
         }
         if (y < 0) {
-            throw new IllegalArgumentException("La coordenada y '%d' de la celda no puede ser negativa!".formatted(y));
+            throw new IllegalArgumentException("The y coordinate '%d' of the cell cannot be negative!".formatted(y));
         }
         this.board = board;
         this.x = x;

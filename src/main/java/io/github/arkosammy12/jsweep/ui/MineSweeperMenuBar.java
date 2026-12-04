@@ -16,30 +16,30 @@ final class MineSweeperMenuBar extends JMenuBar {
     private MineSweeperCustomDifficulty currentCustomDifficulty = new MineSweeperCustomDifficulty(STARTING_CUSTOM_GRID_WIDTH, STARTING_CUSTOM_GRID_HEIGHT, STARTING_CUSTOM_GRID_MINES);
 
     MineSweeperMenuBar(MineSweeperFrame mineSweeperFrame) {
-        JMenu gameMenu = new JMenu("Juego");
+        JMenu gameMenu = new JMenu("Game");
 
-        JMenuItem newGameItem = new JMenuItem("Nuevo Juego");
-        newGameItem.addActionListener(e -> mineSweeperFrame.getMineSweeper().newGame());
+        JMenuItem newGameItem = new JMenuItem("New Game");
+        newGameItem.addActionListener(_ -> mineSweeperFrame.getMineSweeper().newGame());
         gameMenu.add(newGameItem);
 
-        JMenuItem closeItem = new JMenuItem("Salir");
-        closeItem.addActionListener(e -> mineSweeperFrame.close());
+        JMenuItem closeItem = new JMenuItem("Exit");
+        closeItem.addActionListener(_ -> mineSweeperFrame.close());
         gameMenu.add(closeItem);
 
         this.add(gameMenu);
 
-        JMenu difficultyMenu = new JMenu("Dificultad");
+        JMenu difficultyMenu = new JMenu("Difficulty");
         ButtonGroup difficultyButtonGroup = new ButtonGroup();
         for (PresetDifficulty presetDifficulty : PresetDifficulty.values()) {
             JRadioButtonMenuItem difficultyButton = new JRadioButtonMenuItem(presetDifficulty.getName());
             difficultyButton.setSelected(presetDifficulty == this.currentDifficulty);
-            difficultyButton.addActionListener(l -> this.currentDifficulty = presetDifficulty);
+            difficultyButton.addActionListener(_ -> this.currentDifficulty = presetDifficulty);
             difficultyButtonGroup.add(difficultyButton);
             difficultyMenu.add(difficultyButton);
         }
 
-        JRadioButtonMenuItem customDifficultyButton = new JRadioButtonMenuItem("Personalizado");
-        customDifficultyButton.addActionListener(l -> this.currentDifficulty = this.currentCustomDifficulty);
+        JRadioButtonMenuItem customDifficultyButton = new JRadioButtonMenuItem("Custom");
+        customDifficultyButton.addActionListener(_ -> this.currentDifficulty = this.currentCustomDifficulty);
         difficultyButtonGroup.add(customDifficultyButton);
         difficultyMenu.add(customDifficultyButton);
 
@@ -82,17 +82,17 @@ final class MineSweeperMenuBar extends JMenuBar {
         };
 
 
-        heightSpinner.addChangeListener(l -> updateCurrentCustomDifficulty.run());
-        widthSpinner.addChangeListener(l -> updateCurrentCustomDifficulty.run());
-        minesSpinner.addChangeListener(l -> updateCurrentCustomDifficulty.run());
+        heightSpinner.addChangeListener(_ -> updateCurrentCustomDifficulty.run());
+        widthSpinner.addChangeListener(_ -> updateCurrentCustomDifficulty.run());
+        minesSpinner.addChangeListener(_ -> updateCurrentCustomDifficulty.run());
     
-        customDifficultyPanel.add(new JLabel("Altura: "));
+        customDifficultyPanel.add(new JLabel("Height: "));
         customDifficultyPanel.add(heightSpinner);
 
-        customDifficultyPanel.add(new JLabel("Anchura: "));
+        customDifficultyPanel.add(new JLabel("Width: "));
         customDifficultyPanel.add(widthSpinner);
 
-        customDifficultyPanel.add(new JLabel("Minas: "));
+        customDifficultyPanel.add(new JLabel("Mines: "));
         customDifficultyPanel.add(minesSpinner);
 
         difficultyMenu.add(customDifficultyPanel);
