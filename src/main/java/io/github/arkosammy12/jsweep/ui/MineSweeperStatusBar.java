@@ -11,7 +11,6 @@ final class MineSweeperStatusBar extends JPanel {
     private static final String SMILING_EMOJI = "\uD83D\uDE42";
     private static final String SUNGLASSES_EMOJI = "\uD83D\uDE0E";
     private static final String CROSSED_OUT_EYES_EMOJI = "\uD83D\uDE35";
-    private static final String OPEN_MOUTH_EMOJI = "\uD83D\uDE2E";
 
     private final MineSweeperFrame mineSweeperFrame;
 
